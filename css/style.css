@@ -1,20 +1,29 @@
 /* ========== RESET ==========*/
-* {margin: 0; padding: 0; box-sizing: border-box; text-align: center;}
+:root {
+    --noite: #0B1020;
+    --azul-tinta: #171B2E;
+    --marfim: #F3ECD8;
+    --violeta-portal: #8B5CF6;
+    --ambar: #F2B84B;
+    --turquesa: #4FD1B5;
+    --aco: #8A93A8;
+}
+
+* {margin: 0; padding: 0; box-sizing: border-box; text-align: center; line-height: 1.5;}
 ul, li {list-style: none;}
 a {text-decoration: none;}
-p {font-size: 1rem;}
 img {max-width: 100%;}
 h1, h2, h3 {margin: 0;}
-h1 {font-size: 2.5rem; font-weight: 700; color: #fff; }
-h2 {font-size: 1.3rem; font-weight: 700; color: #fff; }
-h3 {font-size: 1rem;  font-weight: 700; color: #fff; }
+h1 {font-weight: 700; color: var(--marfim); }
+h2 {font-weight: 700; color: var(--marfim); }
+h3 {font-weight: 700; color: var(--marfim); }
 .radius {border-radius: 15px;}
 
 /* ========== BODY ==========*/
 body {
     font-family: 'Open Sans', sans-serif;
-    color: #fff; 
-    background-color: #141414; 
+    color: var(--marfim);
+    background-color: var(--noite);
     width: 100%;
     outline: none;
 }
@@ -27,6 +36,7 @@ body {
     position: relative;
     text-align: center;
     padding: 5rem 0;
+    background-color: rgb(139 92 246 / 48%);
 }
 .background {
     position: absolute;
@@ -37,7 +47,7 @@ body {
     object-fit: cover;
     object-position: bottom;
     z-index: -1;
-    opacity: 0.3;
+    opacity: 0.4;
 }
 
 /* ========== MENU ==========*/
@@ -54,27 +64,27 @@ body {
     margin: 5px 0 10px 0;
 }
 .item2 {
-    width: 160px; 
+    width: 130px; 
     height: 170px;
-    background-color: #b80a13; 
-    color: #fff; 
+    background-color: var(--azul-tinta);
+    color: var(--marfim);
     border: none;
     padding: 0.5rem 1rem;
     margin: 0.4rem;
-    font-size: 1.2rem;
     cursor: pointer;
     transition: background-color 0.3s ease;
     text-align: center;
 }
 .item2 section {
     margin-bottom: 0.5rem;
+    font-size: 1.05rem;
 }
 .item2:hover {
-    background-color: #8d060d; 
+    background-color: var(--violeta-portal);
 }
 .fa-scroll, .fa-gamepad, .fa-users, .fa-folder-open {
     font-size: 3rem;
-    padding: 2rem 1.5rem;
+    padding: 1.2rem;
 }
 
 /* ========== CONTEUDO ==========*/
@@ -82,38 +92,25 @@ body {
     margin-top: 2rem;
     padding: 2rem;
     border-radius: 10px;
-    background-color: #000;
-    color: #fff; 
+    background-color: var(--azul-tinta);
+    color: var(--marfim);
     text-align: justify;
 }
 .conteudo h2 {
     margin-bottom: 1rem;
 }
 .conteudo hr {
-    margin-bottom: 1rem;
+    margin-bottom: 2rem;
     border: none;
-    border-top: 1px solid #fff; 
+    border-top: 1px solid var(--marfim);
+}
+#conteudo1 p {
+    text-align: left;
+    text-indent: 32px;
+    margin-top: 15px;
 }
 
 /* ========== JOGO ==========*/
-/* Estilos para as áreas da imagem mapeada */
-area {
-    outline: #fff; 
-    cursor: pointer; 
-    display: block;
-}
-area {
-    fill: rgba(255, 255, 255, 0.8); 
-}
-.clicked {
-    fill: green !important;
-}
-
-/* Estilos para as áreas da imagem mapeada quando hover */
-area:hover {
-    opacity: 0.7;
-}
-
 /* Estilos para a div de vídeos */
 .videos {
     display: none; 
@@ -122,13 +119,23 @@ area:hover {
     left: 0;
     width: 100%; 
     height: 100%; 
-    background-color: #000;
+    background-color: var(--noite);
     z-index: 9999; 
     justify-content: center; 
     align-items: center; 
+    flex-direction: column;
+    gap: 1rem;
 }
 .video-frame {
     width: 80%;
+}
+.aviso-video {
+    max-width: 80%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--ambar);
+    border-radius: 10px;
+    color: var(--marfim);
+    background-color: var(--azul-tinta);
 }
 
 /* Estilo para o gif de carregamento */
@@ -138,7 +145,7 @@ area:hover {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(255, 255, 255);
+    background-color: var(--marfim);
     justify-content: center;
     align-items: center;
     z-index: 999999; 
@@ -150,18 +157,103 @@ area:hover {
 
 /* Estilos para o iframe de vídeo */
 .mapa-jogo {
-    overflow: scroll;
+    display: none;
     overflow-x: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
-    padding: none;
+    padding: 0;
 }
-.mapa-jogo img {
+.mapa-tabuleiro {
+    position: relative;
+    width: 600px;
+    height: 600px;
+    margin: 0 auto;
+}
+.mapa-tabuleiro > img {
+    display: block;
+    width: 600px;
+    height: 600px;
     max-width: none;
     margin: 0;
 }
-.mapa-jogo {
-    display: none;
+.fases-mapa {
+    position: absolute;
+    inset: 0;
+}
+.fase-mapa {
+    position: absolute;
+    left: calc(var(--x) * 1px);
+    top: calc(var(--y) * 1px);
+    width: 48px;
+    height: 48px;
+    border: 3px solid var(--marfim);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.15rem;
+    cursor: pointer;
+}
+.fase-mapa::after {
+    content: attr(data-fase);
+    position: absolute;
+    right: -8px;
+    bottom: -8px;
+    min-width: 22px;
+    height: 22px;
+    border: 1px solid var(--marfim);
+    border-radius: 50%;
+    color: var(--marfim);
+    background-color: var(--noite);
+    font-size: 0.75rem;
+    font-weight: bold;
+    line-height: 20px;
+}
+.fase-disponivel {
+    color: var(--noite);
+    background-color: var(--ambar);
+    box-shadow: 0 0 0 5px rgb(242 184 75 / 30%), 0 0 18px var(--ambar);
+    animation: pulso-fase 1.5s ease-in-out infinite alternate;
+}
+.fase-concluida {
+    color: var(--noite);
+    background-color: var(--turquesa);
+}
+.fase-travada {
+    color: var(--aco);
+    background-color: var(--azul-tinta);
+    border-color: var(--aco);
+}
+.fase-mapa:focus-visible {
+    outline: 3px solid var(--marfim);
+    outline-offset: 3px;
+}
+.mapa-jogo figcaption {
+    width: 600px;
+    margin: 1rem auto 0;
+}
+.legenda-mapa {
+    display: flex;
+    width: 600px;
+    margin: 1rem auto;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.legenda-mapa span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.legenda-mapa span:nth-child(1) i {color: var(--turquesa);}
+.legenda-mapa span:nth-child(2) i {color: var(--ambar);}
+.legenda-mapa span:nth-child(3) i {color: var(--aco);}
+.aviso-fase {
+    width: 600px;
+    margin: 1rem auto 0;
+    padding: 0.75rem;
+    border: 1px solid var(--ambar);
+    border-radius: 10px;
+    color: var(--marfim);
+    background-color: var(--azul-tinta);
 }
 
 /* Estilos para o start */
@@ -201,15 +293,15 @@ area:hover {
     margin-right: 1rem;
     margin-bottom: 1rem;
     border-radius: 15px;
-    border: 12px double grey; 
+    border: 8px double var(--violeta-portal);
 }
 .nome-personagem {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    background-color: rgba(0, 0, 0, 0.7);
-    color: #fff;
+    background-color: rgb(11 16 32 / 70%);
+    color: var(--marfim);
     padding: 0.5rem;
     text-align: center;
     font-size: 1rem;
@@ -224,15 +316,14 @@ area:hover {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0);
-    color: #fff;
+    background: radial-gradient(circle, var(--violeta-portal), var(--azul-tinta));
+    color: var(--marfim);
     text-align: center;
     padding: 2rem;
     box-sizing: border-box;
     z-index: 1000;
     justify-content: center; /* Centralize horizontalmente */
     align-items: flex-start; /* Alinhe o conteúdo no topo */
-    
 }
 .overlay.active {
     display: flex;
@@ -251,7 +342,7 @@ area:hover {
     margin: 0 0 30px 0;
 }
 .btn-i {
-    color: #e5091468;
+    color: var(--ambar);
     cursor: pointer;
     font-size: 40px;
 }
@@ -264,13 +355,14 @@ area:hover {
 #personagemTitulo {
     width: 100%;
     padding: 10px;
-    background-color: rgba(55, 55, 55, 0.2);
+    margin-bottom: 15px;
+    background-color: rgb(139 92 246 / 20%);
 }
 #personagemNascimento {
     width: 39.5%;
     padding: 0.4rem;
     float: left;
-    background-color: rgba(128, 0, 0, 0.2);
+    background-color: rgb(139 92 246 / 20%);
     border-radius: 10px 0 0 10px;
 }
 #personagemNacionalidade {
@@ -278,7 +370,7 @@ area:hover {
     padding: 0.4rem;
     float: right;
     margin-bottom: 15px;
-    background-color: rgba(128, 0, 0, 0.2);
+    background-color: rgb(139 92 246 / 20%);
     border-radius: 0 10px 10px 0;
 }
 #personagemInfo {
@@ -287,17 +379,17 @@ area:hover {
     overflow-y: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
-    background-color: rgba(156, 13, 13, 0.2);
+    background-color: rgb(139 92 246 / 20%);
 }
 
 /* ========== EXTRA ==========*/
 #conteudo4 h3 {
-    margin-bottom: 1rem;
+    margin-bottom: 0.5rem;
 }
 #conteudo4 iframe {
     margin-bottom: 2.5rem;
     margin-left: calc(50% - 160px);
-    border: double grey 10px;
+    border: double var(--violeta-portal) 8px;
 }
 .extra {
     outline: none;
@@ -307,17 +399,18 @@ area:hover {
 }
 .extra input {
     width: 100%;
-    border: 1px solid rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--aco);
     padding: 1rem;
     margin-top: 1rem;
-    color: #fff;
+    color: var(--marfim);
+    background-color: var(--noite);
 }
 .extra button {
     width: 100%;
     padding: 1rem;
     margin-top: 1rem;
-    color: #fff;
-    background-color: #E50914;
+    color: var(--noite);
+    background-color: var(--ambar);
     border-radius: 10px;
     cursor: pointer;
 }
@@ -326,8 +419,10 @@ area:hover {
 .rodape {
     margin-top: 2rem;
     text-align: center;
-    background-color: #E50914;
+    background-color: var(--azul-tinta);
+    border-top: 2px solid var(--violeta-portal);
     padding: 0.5rem;
+    padding-bottom: 1rem;
 }
 .rodape p {
     font-size: 0.7em;
@@ -344,45 +439,49 @@ area:hover {
     }
 }
 
+@keyframes pulso-fase {
+    to {
+        box-shadow: 0 0 0 8px rgb(242 184 75 / 15%), 0 0 26px var(--ambar);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fase-disponivel {animation: none;}
+}
+
 
 /* ========== MOBILE FIRST ==========*/
 /* SMALL DEVICES - SMARTPHONES */
 @media screen and (min-width: 519px) {
-    h2 {font-size: 2rem; font-weight: 700; letter-spacing: 5px;}
-    h3 {font-size: 1.6rem; font-weight: 700; margin: 10px 0 10px 0;}
-    h4 {font-size: 1.5rem; font-weight: 700;}
-    h5 {font-size: 1rem;}
-    p {font-size: 1.2rem;}
-	.banner h1 {font-size: 3.5rem; letter-spacing: 8px;}
+	.banner h1 {font-size: 3.5rem; letter-spacing: 10px;}
     .banner h3 {font-size: 1.3rem;}
-    .rodape p {font-size: 1em;}
     .menu2 {margin-top: 3rem;}
-    .item2 {width: 180px; height: 190px; margin: 2rem; font-size: 1.5rem;}
-    .item section {margin-bottom: 0.5rem;}
+    .item2 {width: 180px; height: 190px; margin: 2rem;}
+    .item2 section {font-size: 1.5rem; margin-bottom: 0.5rem;}
     .extra input {width: 90%; font-size: 1rem;}
     .extra button {width: 90%; font-size: 1rem;}
-    .conteudo {padding: 3rem; margin: 4rem 1rem;}
+    .conteudo {padding: 3rem; margin: 4rem 2rem;}
+    .conteudo:nth-child(3) {padding: 3rem 1rem; margin: 4rem 2rem;}
     #conteudo4 iframe {width: 460px; height: 258.75px; margin-left: calc(50% - 240px);}
 }
 
 
 /* SMALL DEVICES - TABLETS*/
 @media screen and (min-width: 732px){
-    h2 {font-size: 2.2rem; letter-spacing: 8px;}
-    h3 {font-size: 1.7rem; margin: 15px 0 15px 0;}
-    h4 {font-size: 1.5rem; font-weight: 700;}
-    h5 {font-size: 1.1rem;}
-    p {font-size: 1.3rem;}
-    .banner {padding: 5rem 0 10rem 0;}
+    main {padding: 1em;}
+    .banner {padding: 4rem 0 8rem 0;}
     .banner h1 {font-size: 4rem; letter-spacing: 10px;}
     .banner h3 {font-size: 1.4rem;}
-    .item2 {width: 280px; height: 300px; margin: 1rem; font-size: 1.8rem;}
+    .item2 {width: 280px; height: 300px; margin: 1rem;}
+    .item2 section {font-size: 1.4rem;}
     .fa-scroll, .fa-gamepad, .fa-users, .fa-folder-open {font-size: 6rem; padding: 3rem 1rem;}
-    .conteudo {padding: 4rem; margin: 4rem 2rem;}
+    .conteudo {padding: 4rem; margin: 4rem 4rem;}
+    #conteudo1 p {text-align: justify; margin-top: 10px;}
     .nome-personagem {font-size: 1.2rem;}
+    .overlay {padding: 2rem 4rem;}
+    .informacoes {padding: 1rem 3rem;}
     .extra input {width: 90%; font-size: 1.1rem;}
     .extra button {width: 90%; font-size: 1.1rem;}
-    .rodape p {font-size: 1.1em;}
     #conteudo4 iframe {width: 560px; height: 315px; margin-left: calc(50% - 290px);}
     .loading-gif {width: 50%;}
 }
@@ -390,16 +489,18 @@ area:hover {
 
 /* MEDIUM DEVICES - TABLETS & DESKTOPS */
 @media screen and (min-width: 960px) {
-    h2 {font-size: 2.3rem; letter-spacing: 8px;}
-    h3 {font-size: 1.9rem; margin: 15px 0 15px 0;}
-    h4 {font-size: 1.7rem; font-weight: 700;}
-    h5 {font-size: 1.2rem;}
-    p {font-size: 1.5rem;}
-    .banner h1 {font-size: 6rem; letter-spacing: 15px;}
-    .banner h3 {font-size: 1.5rem;}
+    .banner h1 {font-size: 5rem; letter-spacing: 15px;}
     .item2 {width: 210px; height: 250px; margin: 1rem; font-size: 1.8rem;}
-    .personagem {flex: 0 0 calc(25% - 1rem); height: 400px;}
+    .item2 section {font-size: 1.8rem;}
+    .item2:nth-child(1) {margin-left: 0;}
+    .item2:nth-child(4) {margin-right: 0;}
     .fa-scroll, .fa-gamepad, .fa-users, .fa-folder-open {font-size: 5rem; padding: 3rem 1rem;}
+    .conteudo {padding: 5rem; margin: 4rem 5rem;}
+    .conteudo:nth-child(3) {padding: 5rem; margin: 4rem 6rem;}
+    .personagem {flex: 0 0 calc(25% - 0.75rem); margin: 0.5rem; height: 350px;}
+    .personagem:nth-child(1) {margin-left: 0;}
+    .personagem:nth-child(4) {margin-right: 0;}
+    .overlay {padding: 2rem 5rem;}
     .extra input {width: 70%; font-size: 1.1rem;}
     .extra button {width: 70%; font-size: 1.1rem;}
     #conteudo4 iframe {width: 630px; height: 354.375px; margin-left: calc(50% - 325px);}
@@ -407,14 +508,13 @@ area:hover {
 }
 
 
-/* LARGE DEVICES - WIDE SCREENS*/
+/* LARGE DEVICES - WIDE SCREENS */
 @media screen and (min-width: 1280px) {
-    .item2 {width: calc(25% - 2.5rem); height: 300px; margin: 1rem; font-size: 2.1rem;}
-    .fa-scroll, .fa-gamepad, .fa-users, .fa-folder-open {font-size: 6rem; padding: 4rem 1rem;}
-    .conteudo {padding: 4.5rem; margin: 4.5rem 2.5rem;}
-    .nome-personagem {font-size: 1.4rem;}
-    .extra input {width: 70%; font-size: 1.2rem;}
-    .extra button {width: 70%; font-size: 1.2rem;}
-    #conteudo4 iframe {width: 960px; height: 540px; margin-left: calc(50% - 475px);}
+    .item2 {margin: 1rem 2rem;}
+    .conteudo {padding: 6rem; margin: 4rem 6rem;}
+    .conteudo:nth-child(3) {padding: 6rem; margin: 4rem 7rem;}
+    .overlay {padding: 2rem 6rem;}
+    .extra input {width: 70%;}
+    .extra button {width: 70%;}
+    #conteudo4 iframe {width: 960px; height: 540px; margin-left: calc(50% - 475px); padding: 1rem;}
 }
-
